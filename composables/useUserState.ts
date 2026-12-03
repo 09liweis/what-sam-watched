@@ -13,6 +13,8 @@ interface UserResponse {
   user?: any;
 }
 
+const POST_METHOD = 'POST';
+
 function setToken(token:string) {
   localStorage.setItem('token', token);
 }
@@ -26,7 +28,7 @@ export const useUserState = () => {
   const checkToken = async() => {
     const response:UserResponse = await sendRequest({
       url: API_USER_DETAIL,
-      method:'POST'
+      method:POST_METHOD
     });
     if (response?.user) {
         isAuthenticated.value = true;
@@ -37,7 +39,7 @@ export const useUserState = () => {
     try {
       const response:LoginResponse = await sendRequest({
         url: API_USER_LOGIN,
-        method: 'POST',
+        method: POST_METHOD,
         body:{
           eml: user.email,
           pwd: user.password
